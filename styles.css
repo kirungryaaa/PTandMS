@@ -4,6 +4,8 @@
 :root {
   --orange: #ff6f1e;
   --burnt: #ce500a;
+  --hand-ink: #d4500a;            /* мандариновый для рукописного текста: ≥ 3,7:1 на бумаге */
+  --closing: #f4650f;             /* финальная панель: белый крупный текст ≥ 3:1 */
   --ink: #2b1a07;
   --blue: #3b82f6;
   --green: #22c55e;
@@ -60,14 +62,14 @@ sub, sup { line-height: 0; }
 
 .c-blue { color: var(--blue); font-style: normal; }
 .c-green { color: #16a34a; font-style: normal; }
-.c-orange { color: var(--orange); font-style: normal; }
+.c-orange { color: var(--hand-ink); font-style: normal; }
 .c-pink { color: #e64bb8; font-style: normal; }
 
 /* ------------------------------------------------------------------ рукописные пометки */
 .hand {
   font-family: var(--hand);
   font-weight: 700;
-  color: var(--orange);
+  color: var(--hand-ink);
   line-height: 1.1;
 }
 .doodle path {
@@ -178,7 +180,7 @@ sub, sup { line-height: 0; }
 .js .notebook { animation: object-in 1.1s .25s var(--ease-out) both; }
 @keyframes object-in { from { opacity: 0; transform: translate3d(18%, 22%, 0) rotate(8deg); } }
 .nb-title { font: 500 34px var(--serif); fill: var(--ink); }
-.nb-hand { font: 700 24px var(--hand); fill: var(--orange); }
+.nb-hand { font: 700 24px var(--hand); fill: var(--hand-ink); }
 .st-txt { font: 600 30px var(--serif); fill: #fff; }
 .hand--object { position: absolute; left: 2%; top: -6px; z-index: 3; margin: 0; font-size: 24px; transform: rotate(-6deg); }
 .doodle--arrow-hero { position: absolute; left: 22%; top: 20px; width: 82px; z-index: 3; }
@@ -232,7 +234,7 @@ sub, sup { line-height: 0; }
 /* ------------------------------------------------------------------ главы */
 .chapter { padding: 64px var(--pad) 24px; max-width: 880px; margin: 0 auto; scroll-margin-top: 10px; }
 .chapter-head { max-width: 720px; margin-bottom: 22px; }
-.chapter-num { margin: 0 0 4px; font: 700 22px var(--hand); color: var(--orange); transform: rotate(-2deg); transform-origin: left; }
+.chapter-num { margin: 0 0 4px; font: 700 22px var(--hand); color: var(--hand-ink); transform: rotate(-2deg); transform-origin: left; }
 .heading { margin: 0 0 12px; font: 400 30px/1.2 var(--serif); }
 .support { margin: 0; font: 400 18px/1.45 var(--serif); color: var(--muted-ink); }
 
@@ -312,7 +314,7 @@ input[type="range"]:focus-visible { outline-offset: 0; }
 .chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .chart text { font: 400 12px var(--sans); fill: var(--muted-ink); }
 .chart .t-ink { fill: var(--ink); font-weight: 500; }
-.chart .t-hand { font: 700 18px var(--hand); fill: var(--orange); }
+.chart .t-hand { font: 700 19px var(--hand); fill: var(--hand-ink); }
 .chart .t-big { font: 500 13px var(--sans); fill: var(--ink); }
 .chart .halo { paint-order: stroke; stroke: #fffcf9; stroke-width: 5px; stroke-linejoin: round; }
 .axis { stroke: #b9a897; stroke-width: 1; }
@@ -356,7 +358,7 @@ input[type="range"]:focus-visible { outline-offset: 0; }
 .ruled-table td:last-child { padding-right: 0; }
 @media (max-width: 420px) { .ruled-table { font-size: 15px; } .ruled-table th, .ruled-table td { padding-left: 5px; padding-right: 5px; } .ruled-table .best { font-size: 18px; } }
 .ruled-table .hidden-num { color: transparent; text-shadow: 0 0 8px rgba(43, 26, 7, .45); user-select: none; }
-.ruled-table .best { font: 700 20px var(--hand); color: var(--orange); white-space: nowrap; }
+.ruled-table .best { font: 700 20px var(--hand); color: var(--hand-ink); white-space: nowrap; }
 .ruled-table td.num-best { font-weight: 600; }
 
 /* табло правдоподобия */
@@ -475,7 +477,7 @@ input[type="range"]:focus-visible { outline-offset: 0; }
 /* ------------------------------------------------------------------ финал */
 .closing {
   position: relative;
-  background: var(--orange);
+  background: var(--closing);
   color: var(--white);
   border-radius: 40px 40px 0 0;
   padding: 44px 24px 22px;
@@ -485,7 +487,7 @@ input[type="range"]:focus-visible { outline-offset: 0; }
 .closing-heading { margin: 0; font: 400 28px/1.4 var(--serif); }
 .closing-links { display: flex; gap: 48px; }
 .closing-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.closing-links a { font: 500 18px/1.5 var(--sans); text-decoration: none; }
+.closing-links a { font: 500 18px/1.5 var(--sans); color: var(--ink); text-decoration: none; }
 .closing-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .sculpture {
   margin: 36px 0 8px;
@@ -501,7 +503,7 @@ input[type="range"]:focus-visible { outline-offset: 0; }
 .sculpture .ch { display: inline-block; transform: rotate(var(--r, 0deg)) scaleX(var(--sx, 1)); }
 .br-wide { display: none; }
 @media (min-width: 1024px) { .br-wide { display: inline; } }
-.closing-meta { margin: 0; font: 500 13px var(--sans); color: #7a2e04; }
+.closing-meta { margin: 0; font: 500 13px var(--sans); color: #4a1a02; }
 
 /* ------------------------------------------------------------------ появление при прокрутке */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
