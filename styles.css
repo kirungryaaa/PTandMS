@@ -1,4 +1,4 @@
-/* Потыкай в выборку · РГР №1, вариант A-2
+/* Потыкай в выборку, вариант A-2
    Стиль: тёплая бумага, шоколадные чернила, мандариновые пометки (по мотивам superr.ai DESIGN.md). */
 
 :root {
@@ -157,22 +157,21 @@ sub, sup { line-height: 0; }
 .js .lettering .ch { animation: letter-in .7s var(--ease-out) both; animation-delay: var(--d, 0ms); }
 @keyframes letter-in { from { opacity: 0; transform: translateY(.4em) rotate(calc(var(--r, 0deg) * 4)); } }
 .hero-support { margin: 0 0 26px; font: 400 20px/1.45 var(--serif); }
-.hand--aside { font-size: 1.25em; display: inline-block; transform: rotate(-4deg); }
 .hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.hero-note { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted-ink); }
 
 .hero-object {
   position: relative;
   z-index: 1;
-  margin: 10px -26% 0 4%;
-  flex: 1;
-  min-height: 360px;
+  width: min(100%, 440px);
+  aspect-ratio: 630 / 720;
+  margin: 34px auto 24px;
 }
 .notebook {
   position: absolute;
-  left: 0; top: 0;
-  width: 125%;
-  height: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   transform: translate3d(0, var(--lift, 0px), 0) rotate(var(--tilt, 0deg));
   transform-origin: 40% 60%;
   will-change: transform;
@@ -182,8 +181,8 @@ sub, sup { line-height: 0; }
 .nb-title { font: 500 34px var(--serif); fill: var(--ink); }
 .nb-hand { font: 700 24px var(--hand); fill: var(--hand-ink); }
 .st-txt { font: 600 30px var(--serif); fill: #fff; }
-.hand--object { position: absolute; left: 2%; top: -6px; z-index: 3; margin: 0; font-size: 24px; transform: rotate(-6deg); }
-.doodle--arrow-hero { position: absolute; left: 22%; top: 20px; width: 82px; z-index: 3; }
+.hand--object { position: absolute; left: 0; top: -30px; z-index: 3; margin: 0; font-size: 24px; transform: rotate(-6deg); }
+.doodle--arrow-hero { position: absolute; left: 24%; top: -4px; width: 72px; z-index: 3; }
 
 /* ------------------------------------------------------------------ оглавление */
 .index-stage {
@@ -421,76 +420,18 @@ input[type="range"]:focus-visible { outline-offset: 0; }
 .tooltip.is-on { opacity: 1; }
 .tooltip b { font-weight: 600; }
 
-/* ------------------------------------------------------------------ лист проверок */
-.promise { margin-top: 56px; padding: 64px var(--pad) 72px; background: var(--band); text-align: center; overflow: clip; }
-.promise .support { max-width: 520px; margin: 0 auto; }
-.sheet-wrap { position: relative; max-width: 440px; margin: 36px auto 0; }
-.sheet {
-  position: relative;
-  padding: 26px 12px 22px 50px;
-  background-color: var(--card);
-  background-image:
-    linear-gradient(90deg, transparent 38px, #ff9ad9 38px 40px, transparent 40px),
-    repeating-linear-gradient(180deg, transparent 0 47px, #bcd3f7 47px 48px);
-  background-position: 0 0, 0 14px;
-  box-shadow: 0 6px 16px rgba(43, 26, 7, .12);
-  transform: rotate(-2deg);
-  text-align: left;
-}
-.sheet ul { list-style: none; margin: 0; padding: 0; }
-.sheet li { display: flex; align-items: center; gap: 10px; min-height: 48px; font: 700 clamp(19px, 5.3vw, 24px)/1.1 var(--hand); color: var(--ink); white-space: nowrap; }
-.sheet li sub { font-size: .7em; }
-.sheet svg { flex: none; width: 24px; height: 24px; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.sheet .tick path { stroke: #16a34a; }
-.sheet .cross path { stroke: #e64bb8; }
-.js .sheet .tick path, .js .sheet .cross path { stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset .5s var(--ease-out); }
-.sheet.is-in li:nth-child(1) path { transition-delay: .1s; }
-.sheet.is-in li:nth-child(2) path { transition-delay: .3s; }
-.sheet.is-in li:nth-child(3) path { transition-delay: .5s; }
-.sheet.is-in li:nth-child(4) path { transition-delay: .7s; }
-.sheet.is-in li:nth-child(5) path { transition-delay: .9s; }
-.sheet.is-in path { stroke-dashoffset: 0 !important; }
-.hand--sheet-a { position: absolute; right: -4px; bottom: -66px; margin: 0; font-size: 22px; transform: rotate(-5deg); text-align: left; }
-.doodle--sheet { position: absolute; right: 96px; bottom: -40px; width: 50px; transform: scaleX(-1) rotate(30deg); }
-
-/* ------------------------------------------------------------------ вопросы */
-.faq { max-width: 720px; margin: 0 auto; padding: 88px var(--pad) 96px; }
-.faq .heading { text-align: center; margin-bottom: 36px; }
-.faq details { border-bottom: 1px dashed #cdbdae; }
-.faq summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 18px 0;
-  font: 500 18px/1.45 var(--sans);
-  cursor: pointer;
-  list-style: none;
-  transition: opacity .2s var(--ease);
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: ""; flex: none; width: 12px; height: 12px; margin-top: 7px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); transition: transform .25s var(--ease); }
-.faq details[open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); }
-@media (hover: hover) { .faq summary:hover { opacity: .8; } }
-.faq details p { margin: 0 0 20px; font: 400 18px/1.55 var(--serif); }
-
 /* ------------------------------------------------------------------ финал */
 .closing {
   position: relative;
+  margin-top: 96px;
   background: var(--closing);
   color: var(--white);
   border-radius: 40px 40px 0 0;
-  padding: 44px 24px 22px;
+  padding: 40px 24px 10px;
   overflow: clip;
 }
-.closing-top { display: flex; flex-direction: column; gap: 28px; }
-.closing-heading { margin: 0; font: 400 28px/1.4 var(--serif); }
-.closing-links { display: flex; gap: 48px; }
-.closing-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.closing-links a { font: 500 18px/1.5 var(--sans); color: var(--ink); text-decoration: none; }
-.closing-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .sculpture {
-  margin: 36px 0 8px;
+  margin: 0;
   font: 900 20vw/.9 var(--round);
   letter-spacing: -.03em;
   color: var(--burnt);
@@ -501,9 +442,6 @@ input[type="range"]:focus-visible { outline-offset: 0; }
   max-width: none;
 }
 .sculpture .ch { display: inline-block; transform: rotate(var(--r, 0deg)) scaleX(var(--sx, 1)); }
-.br-wide { display: none; }
-@media (min-width: 1024px) { .br-wide { display: inline; } }
-.closing-meta { margin: 0; font: 500 13px var(--sans); color: #4a1a02; }
 
 /* ------------------------------------------------------------------ появление при прокрутке */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
@@ -513,7 +451,6 @@ input[type="range"]:focus-visible { outline-offset: 0; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .js .lettering .ch, .js .notebook, .bar.grow, .curve.draw, .fade-in, .pop-in { animation: none !important; }
   .curve.draw { stroke-dasharray: none; stroke-dashoffset: 0; }
-  .js .sheet path { stroke-dashoffset: 0 !important; transition: none; }
 }
 
 /* ------------------------------------------------------------------ планшет и десктоп */
@@ -527,7 +464,6 @@ input[type="range"]:focus-visible { outline-offset: 0; }
   .numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .feature-heading { font-size: 34px; padding: 0 32px; }
   .index-rows a { padding: 10px 32px; font-size: 20px; }
-  .closing-heading { font-size: 34px; }
 }
 
 @media (min-width: 1024px) {
@@ -537,10 +473,9 @@ input[type="range"]:focus-visible { outline-offset: 0; }
   .lettering { font-size: 88px; margin-bottom: 32px; }
   .hero-support { font-size: 28px; line-height: 1.4; }
   .hero-actions { margin-top: 70px; flex-direction: row; align-items: center; gap: 24px; }
-  .hero-object { position: absolute; right: -6vw; top: 170px; width: 52vw; max-width: 780px; margin: 0; min-height: 0; height: 900px; }
-  .notebook { width: 100%; }
-  .hand--object { left: -2%; top: 30px; font-size: 28px; }
-  .doodle--arrow-hero { left: 16%; top: 64px; width: 110px; }
+  .hero-object { position: absolute; right: max(3vw, 24px); top: 150px; width: clamp(380px, 38vw, 610px); margin: 0; }
+  .hand--object { left: -6%; top: -20px; font-size: 28px; }
+  .doodle--arrow-hero { left: 14%; top: 14px; width: 100px; }
 
   .index-stage { display: flex; justify-content: center; align-items: center; gap: 72px; padding: 110px 48px; }
   .index-card { margin: 0; width: 460px; }
@@ -551,14 +486,6 @@ input[type="range"]:focus-visible { outline-offset: 0; }
   .heading { font-size: 40px; }
   .chart { height: 340px; }
   .chart--tall { height: 520px; }
-  .promise { padding: 90px 24px 120px; }
-  .sheet-wrap { margin-top: 48px; }
-  .faq { padding: 96px 24px 160px; }
-  .faq .heading { margin-bottom: 64px; }
-  .closing { border-radius: 56px 56px 0 0; padding: 64px 48px 26px; min-height: 620px; display: flex; flex-direction: column; }
-  .closing-top { flex-direction: row; justify-content: space-between; }
-  .closing-heading { font-size: 40px; line-height: 1.5; }
-  .closing-links { gap: 116px; }
-  .closing-links a { font-size: 20px; }
-  .sculpture { margin: auto auto 8px; }
+  .closing { margin-top: 140px; border-radius: 56px 56px 0 0; padding: 64px 48px 14px; }
+  .sculpture { margin: 0 auto; }
 }

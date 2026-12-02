@@ -1,4 +1,4 @@
-/* Потыкай в выборку · РГР №1, вариант A-2.
+/* Потыкай в выборку, вариант A-2.
    Всё считается в браузере по тем же формулам, что code/analysis.py. Без зависимостей. */
 "use strict";
 (() => {
@@ -21,7 +21,7 @@
   function fmt(v, d = 2) {
     if (v === Infinity) return "+∞";
     if (v === -Infinity) return "−∞";
-    if (!Number.isFinite(v)) return "·";
+    if (!Number.isFinite(v)) return "–";
     const s = Math.abs(v).toFixed(d);
     return (v < 0 && Number(s) !== 0 ? "−" : "") + s.replace(".", ",");
   }
@@ -387,7 +387,7 @@
   const c1Rule = seg("c1-rule", ruleOpts("X1"), c1.rule, (v) => { c1.rule = v; c1.k = S[c1.col].K[v]; syncC1(true); });
   const c1Range = $("#c1-kr");
   c1Range.addEventListener("input", () => { c1.k = +c1Range.value; c1.rule = null; c1Rule.set(null); syncC1(false); });
-  function ruleOpts(c) { return Object.keys(RULES).map((r) => ({ value: r, label: `${RULES[r]} · ${S[c].K[r]}` })); }
+  function ruleOpts(c) { return Object.keys(RULES).map((r) => ({ value: r, label: `${RULES[r]} (${S[c].K[r]})` })); }
 
   function syncC1(anim) {
     c1Rule.render(ruleOpts(c1.col));
@@ -417,7 +417,7 @@
       tr.innerHTML = `<td class="m-name">${MSHORT[m]}</td>` +
         `<td class="${hidden}${g && m === st.best ? " num-best" : ""}">${fmt(st.ll[m], 1)}</td>` +
         `<td class="${hidden}${g && m === bestKs ? " num-best" : ""}">${fmt(st.kd[m].D, 3)}</td>` +
-        `<td>${isBest ? '<span class="best">наш выбор ✓</span>' : ""}</td>`;
+        `<td>${isBest ? '<span class="best">наш выбор</span>' : ""}</td>`;
       tr.tabIndex = 0;
       tr.setAttribute("role", "button");
       tr.setAttribute("aria-label", `Модель ${MNAME[m]}`);
@@ -427,9 +427,9 @@
       body.appendChild(tr);
     }
     const v = $("#c1-verdict");
-    if (!g) v.textContent = "сначала ставка, потом цифры";
-    else if (c1.col === "X4") v.textContent = "тут мимо все три → глава VI";
-    else v.textContent = g.first === st.best ? `угадал! это ${MNAME[st.best]}` : `мимо, смотри на ℓ и Dₙ`;
+    if (!g) v.textContent = "выбери строку в таблице";
+    else if (c1.col === "X4") v.textContent = "не подходит ни одна, это глава VI";
+    else v.textContent = g.first === st.best ? `верно, ${MNAME[st.best]}` : `нет, сравни ℓ и Dₙ`;
   }
   function pickC1(m) {
     const g = c1.guessed[c1.col];
@@ -483,7 +483,7 @@
       const i = B.counts.indexOf(Math.max(...B.counts));
       const x = sx(B.mids[i]), y = sy(dens[i]);
       const t = el("text", { x: Math.min(x + 28, F.r - 150), y: Math.max(F.t + 16, y + 10), class: "t-hand fade-in" }, F.s);
-      t.textContent = `${fmt(100 * share, 0)} % в одном столбце!`;
+      t.textContent = `${fmt(100 * share, 0)} % в одном столбце`;
       t.style.setProperty("--d", "450ms");
     }
   }
@@ -509,7 +509,7 @@
       const t = el("text", { x: right ? x + 10 : x - 10, y: (sy(k.y0) + sy(k.y1)) / 2 + 6, "text-anchor": right ? "start" : "end", class: "t-hand fade-in" }, F.s);
       t.textContent = `Dₙ = ${fmt(k.D, 3)}`;
     } else {
-      el("text", { x: F.r - 4, y: sy(0.12), "text-anchor": "end", class: "t-hand" }, F.s).textContent = "выбери модель ниже ↓";
+      el("text", { x: F.r - 4, y: sy(0.12), "text-anchor": "end", class: "t-hand" }, F.s).textContent = "модель выбирается в таблице";
     }
   }
   function drawQQ(host, st, color, anim) {
@@ -569,9 +569,9 @@
     $("#c2-model").innerHTML = `${c2.col}: <b>${MT[m]}</b>`;
     $("#c2-ptitle").textContent = `Профиль ℓ по параметру ${PSPEC[m][1].label} (${PSPEC[m][0].label} зафиксирован)`;
     const NOTE = {
-      N: `Тут всё гладко: у профиля обычная вершина при σ = S = ${fmt(S.X1.d.S)}. Оба метода дают одно и то же.`,
-      U: `Пока все точки внутри [a, b], ℓ = −n·ln(b − a) и растёт, когда отрезок сжимается. Стоит отрезать хоть одну точку, и ℓ = −∞. Поэтому максимум ровно на краю: b = x₍ₙ₎ = ${fmt(S.X2.d.max)}.`,
-      E: `ℓ растёт вместе с c, пока сдвиг не упрётся в x₍₁₎ = ${fmt(S.X3.d.min)}. Дальше обрыв в −∞: самая маленькая точка оказалась бы левее носителя.`,
+      N: `Обычная гладкая вершина при σ = S = ${fmt(S.X1.d.S)}. ММ и ММП здесь совпадают.`,
+      U: `Пока все точки внутри [a, b], ℓ = −n·ln(b − a) и растёт, когда отрезок сжимается. Если хоть одна точка выпадает из отрезка, ℓ = −∞. Отсюда максимум на краю: b = x₍ₙ₎ = ${fmt(S.X2.d.max)}.`,
+      E: `ℓ растёт вместе с c, пока сдвиг не упрётся в x₍₁₎ = ${fmt(S.X3.d.min)}. Правее обрыв в −∞: минимальное наблюдение оказалось бы левее носителя.`,
     };
     $("#c2-note").textContent = NOTE[m];
   }
@@ -585,8 +585,8 @@
     out.classList.toggle("is-inf", ll === -Infinity);
     heat.classList.remove("is-cold", "is-bad");
     const gap = llMax - ll;
-    if (ll === -Infinity) { heat.textContent = "−∞: точки вне модели!"; heat.classList.add("is-bad"); }
-    else if (gap < 0.02) heat.textContent = "в точку! это максимум";
+    if (ll === -Infinity) { heat.textContent = "−∞: есть точки вне носителя"; heat.classList.add("is-bad"); }
+    else if (gap < 0.02) heat.textContent = "это максимум";
     else if (gap < 1) heat.textContent = "горячо";
     else if (gap < 8) heat.textContent = "тепло";
     else { heat.textContent = "холодно"; heat.classList.add("is-cold"); }
@@ -895,15 +895,15 @@
   }
   function scoreC5() {
     const b = c5.batch ? c5.batch.filter((r) => r.ok).length : null;
-    $("#c5-batch").innerHTML = b === null ? "·" : `${b}<small>/100</small>`;
-    $("#c5-total").innerHTML = c5.tot ? `${fmt(100 * c5.hit / c5.tot, 1)} %<small>${c5.tot} ${plural(c5.tot, "интервал", "интервала", "интервалов")}</small>` : "·";
+    $("#c5-batch").innerHTML = b === null ? "–" : `${b}<small>/100</small>`;
+    $("#c5-total").innerHTML = c5.tot ? `${fmt(100 * c5.hit / c5.tot, 1)} %<small>${c5.tot} ${plural(c5.tot, "интервал", "интервала", "интервалов")}</small>` : "–";
     const note = $("#c5-note");
     if (c5.pop === "E" && c5.method === "z" && c5.n <= 15)
-      note.textContent = "Видишь? Маленькая выборка из скошенного закона, и z-интервал накрывает заметно реже обещанного: ЦПТ ещё не успела сработать.";
+      note.textContent = "Выборка маленькая, закон скошен, и z-интервал накрывает среднее заметно реже обещанного: при таком n ЦПТ ещё не работает.";
     else if (c5.method === "z" && c5.n <= 15)
-      note.textContent = "При маленьком n z-интервал узковат: квантиль Стьюдента заметно больше 1,96. Переключи на t и сравни.";
+      note.textContent = "При маленьком n z-интервал узковат, квантиль Стьюдента заметно больше 1,96. Переключи метод на t и сравни.";
     else
-      note.textContent = `Каждая черта: интервал по одной выборке из ${c5.n}. Красные промахнулись мимо истинного среднего. В среднем промахов должно быть около ${fmt(100 * (1 - c5.g), 0)} из 100.`;
+      note.textContent = `Одна черта – интервал по выборке из ${c5.n}. Красные не накрыли истинное среднее, в среднем таких около ${fmt(100 * (1 - c5.g), 0)} из 100.`;
   }
   function drawC5({ anim }) {
     const pop = POP[c5.pop];
@@ -986,10 +986,10 @@
     const ph = $("#c6-phase");
     const thr = (m1 + m2) / 2;
     if (c6.phase === "init") ph.textContent = c6.start === "paper"
-      ? `Старт как в отчёте: центры в крайних точках, μ₁ = ${fmt(m1)} и μ₂ = ${fmt(m2)}.`
+      ? `Старт как в отчёте, центры в крайних точках: μ₁ = ${fmt(m1)}, μ₂ = ${fmt(m2)}.`
       : `Случайный старт: центры μ₁ = ${fmt(m1)} и μ₂ = ${fmt(m2)}.`;
-    else if (c6.phase === "assigned") ph.textContent = `Итерация ${c6.iter + 1}, шаг 1: каждую точку отдаём ближайшему центру. Граница посередине между ними: ${fmt(thr)}.`;
-    else if (c6.phase === "updated") ph.textContent = `Итерация ${c6.iter}, шаг 2: переносим центры в средние своих групп: μ₁ = ${fmt(m1)}, μ₂ = ${fmt(m2)}.`;
+    else if (c6.phase === "assigned") ph.textContent = `Итерация ${c6.iter + 1}, шаг 1: каждая точка уходит к ближайшему центру. Граница между группами ${fmt(thr)}.`;
+    else if (c6.phase === "updated") ph.textContent = `Итерация ${c6.iter}, шаг 2: центры переезжают в средние своих групп, μ₁ = ${fmt(m1)}, μ₂ = ${fmt(m2)}.`;
     else {
       const g = c6Groups();
       const it = c6.iter + 1;
@@ -1015,14 +1015,14 @@
     } else {
       bar.children[0].style.flexGrow = 1;
       bar.children[1].style.flexGrow = 0;
-      lab.innerHTML = `<span>пока не разделили: вся дисперсия <b>${fmt(X4.S2, 1)}</b> одной кучей</span>`;
+      lab.innerHTML = `<span>группы ещё не выделены, дисперсия <b>${fmt(X4.S2, 1)}</b> целиком</span>`;
     }
     const near = X4.x.filter((v) => Math.abs(v - X4.mean) < 10).length;
     $("#c6-nums").innerHTML =
       `<div><p class="stat-label">общее среднее</p><p class="stat-value">${fmt(X4.mean)}</p><p class="fine">точек в ±10: ${near}</p></div>` +
       `<div><p class="stat-label">пустой промежуток</p><p class="stat-value">${fmt(c6Gap[0])} … ${fmt(c6Gap[1])}</p></div>` +
       `<div><p class="stat-label">бимодальность BC</p><p class="stat-value">${fmt(c6BC, 3)}</p><p class="fine">порог 5/9 ≈ 0,556</p></div>` +
-      `<div><p class="stat-label">асимметрия · эксцесс</p><p class="stat-value">${fmt(X4.skew, 2)} · ${fmt(X4.kurt, 2)}</p></div>`;
+      `<div><p class="stat-label">асимметрия и эксцесс</p><p class="stat-value">${fmt(X4.skew, 2)} и ${fmt(X4.kurt, 2)}</p></div>`;
     if (c6Chart.ready) { if (rebuild || !c6Nodes) drawC6({ anim: !!rebuild }); else updateC6(); }
   }
   const c6Gap = (() => {
@@ -1183,7 +1183,7 @@
       io.unobserve(it.target);
     }
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll(".reveal, .sheet").forEach((n) => io.observe(n));
+  document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
 
   // подсветка текущей главы в оглавлении
   const rows = [...document.querySelectorAll(".index-rows li")];

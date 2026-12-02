@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Потыкай в выборку · РГР №1, вариант A-2</title>
-<meta name="description" content="Интерактивная версия РГР №1 по теории вероятностей и математической статистике: законы распределения, правдоподобие, доверительные интервалы и смесь X4.">
+<title>Потыкай в выборку, вариант A-2</title>
+<meta name="description" content="Вариант A-2, четыре столбца по 200 чисел: законы распределения, правдоподобие, доверительные интервалы и смесь X4. Все графики считаются в браузере.">
 <meta name="theme-color" content="#fdfbf9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Потыкай в выборку · РГР №1, вариант A-2">
-<meta property="og:description" content="Законы, правдоподобие, доверительные интервалы и смесь X4: всё можно подвигать руками.">
+<meta property="og:title" content="Потыкай в выборку, вариант A-2">
+<meta property="og:description" content="Законы, правдоподобие, доверительные интервалы и смесь X4 на живых графиках.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Nunito:wght@900&display=swap" rel="stylesheet">
@@ -34,19 +34,18 @@
 <!-- I. Первый экран -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="hand hand--hello">привет! это наш вариант A-2</p>
+    <p class="hand hand--hello">вариант A-2, n = 200</p>
     <h1 class="lettering" id="hero-title" data-lettering>потыкай<br>в выборку</h1>
-    <p class="hero-support">Четыре столбца по 200 чисел, три закона и одна загадка. Всё из нашей защиты здесь можно подвигать руками <span class="hand hand--aside">(честно!)</span>, графики пересчитываются прямо в телефоне.</p>
+    <p class="hero-support">Четыре столбца по 200 чисел: в трёх спрятаны известные законы, четвёртый оказался смесью. Графики из защиты собраны здесь, параметры можно двигать, а пересчёт идёт прямо в браузере.</p>
     <div class="hero-actions">
-      <a class="paper-action" href="#index"><span class="face">погнали <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-      <p class="hero-note">Алёна · Амелия · Кирилл<br>РГР №1, теория вероятностей и матстатистика</p>
+      <a class="paper-action" href="#index"><span class="face">к главам <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
 
   <div class="hero-object" aria-hidden="true">
     <svg class="doodle doodle--arrow-hero" viewBox="0 0 120 90"><path d="M8 14c30-8 62 2 78 26 6 10 9 20 9 32"/><path d="M84 62l11 13 9-15"/></svg>
     <p class="hand hand--object">тут все 800 чисел</p>
-    <svg class="notebook" viewBox="0 0 560 700">
+    <svg class="notebook" viewBox="-50 -10 630 720">
       <defs>
         <filter id="grain" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
@@ -97,21 +96,21 @@
 <!-- оглавление -->
 <section class="index-stage" id="index" aria-labelledby="index-title">
   <div class="index-card reveal">
-    <h2 class="feature-heading" id="index-title">Шесть страниц, <em class="c-blue">и все живые</em></h2>
+    <h2 class="feature-heading" id="index-title">Шесть глав <em class="c-blue">в порядке отчёта</em></h2>
     <ol class="index-rows">
-      <li><a href="#ch1"><span>угадать закон по картинке</span><i>I</i></a></li>
-      <li><a href="#ch2"><span>найти максимум правдоподобия</span><i>II</i></a></li>
-      <li><a href="#ch3"><span>проверить хвост P(X&nbsp;&gt;&nbsp;x₀)</span><i>III</i></a></li>
-      <li><a href="#ch4"><span>сгруппировать и не промахнуться</span><i>IV</i></a></li>
-      <li><a href="#ch5"><span>накрыть среднее сотней интервалов</span><i>V</i></a></li>
-      <li><a href="#ch6"><span>разделить X4 на две группы</span><i>VI</i></a></li>
+      <li><a href="#ch1"><span>какой закон у каждого столбца</span><i>I</i></a></li>
+      <li><a href="#ch2"><span>максимум правдоподобия вручную</span><i>II</i></a></li>
+      <li><a href="#ch3"><span>вероятность P(X&nbsp;&gt;&nbsp;x₀)</span><i>III</i></a></li>
+      <li><a href="#ch4"><span>что теряется при группировке</span><i>IV</i></a></li>
+      <li><a href="#ch5"><span>сто доверительных интервалов</span><i>V</i></a></li>
+      <li><a href="#ch6"><span>X4 и метод k-средних</span><i>VI</i></a></li>
     </ol>
   </div>
   <div class="index-side reveal">
-    <p class="hand hand--index">тапни строку,<br>и мы туда прыгнем</p>
+    <p class="hand hand--index">строка ведёт<br>прямо к главе</p>
     <svg class="doodle doodle--arrow-index" viewBox="0 0 110 80"><path d="M100 10C70 6 30 18 18 58"/><path d="M8 46l10 14 13-11"/></svg>
     <div class="legend-sheet">
-      <p class="legend-title">кто есть кто</p>
+      <p class="legend-title">цвета столбцов</p>
       <ul class="legend">
         <li><b class="dot" style="--c:var(--x1)"></b>X1</li>
         <li><b class="dot" style="--c:var(--x2)"></b>X2</li>
@@ -127,7 +126,7 @@
   <header class="chapter-head reveal">
     <p class="chapter-num">глава I</p>
     <h2 class="heading" id="ch1-title">Какой это <em class="c-blue">закон?</em></h2>
-    <p class="support">Выбери столбец и посмотри на него тремя способами. Потом сделай ставку на модель, а таблица скажет, угадал ли ты.</p>
+    <p class="support">Гистограмма, ЭФР и Q–Q для каждого столбца. Внизу три модели-кандидата: выбери одну, и откроются ℓ и D<sub>n</sub> для всех трёх.</p>
   </header>
   <div class="paper reveal">
     <div class="controls">
@@ -143,12 +142,12 @@
     <div class="stat-strip" id="c1-stats"></div>
 
     <div class="bet">
-      <p class="bet-title">Твоя ставка: какая модель? <span class="hand hand--bet" id="c1-verdict"></span></p>
+      <p class="bet-title">Какая модель подходит? <span class="hand hand--bet" id="c1-verdict"></span></p>
       <table class="ruled-table" id="c1-models">
         <thead><tr><th>модель</th><th>ℓ max</th><th>D<sub>n</sub></th><th></th></tr></thead>
         <tbody></tbody>
       </table>
-      <p class="fine">ℓ: логарифм правдоподобия при оценках ММП, чем больше, тем лучше. D<sub>n</sub>: расстояние Колмогорова между ЭФР и моделью, чем меньше, тем лучше.</p>
+      <p class="fine">ℓ – логарифм правдоподобия при оценках ММП, у лучшей модели он наибольший. D<sub>n</sub> – расстояние Колмогорова, самый большой разрыв между ЭФР и функцией распределения модели; у лучшей модели он наименьший.</p>
     </div>
   </div>
 </section>
@@ -157,8 +156,8 @@
 <section class="chapter" id="ch2" aria-labelledby="ch2-title">
   <header class="chapter-head reveal">
     <p class="chapter-num">глава II</p>
-    <h2 class="heading" id="ch2-title">Найди <em class="c-green">максимум правдоподобия</em> руками</h2>
-    <p class="support">Двигай параметры и следи за ℓ. У равномерного и экспоненциального максимум прячется на самом краю.</p>
+    <h2 class="heading" id="ch2-title"><em class="c-green">Максимум правдоподобия</em> вручную</h2>
+    <p class="support">Ползунки меняют параметры модели, ℓ пересчитывается сразу. У равномерного и экспоненциального законов максимум лежит на границе, там, где отрезок упирается в крайние точки выборки.</p>
   </header>
   <div class="paper reveal">
     <div class="controls">
@@ -189,7 +188,7 @@
   <header class="chapter-head reveal">
     <p class="chapter-num">глава III</p>
     <h2 class="heading" id="ch3-title">Сколько точек <em class="c-orange">за порогом?</em></h2>
-    <p class="support">Порог x₀ = <span class="xbar">x</span> + k·<span class="hat">σ</span>. В защите мы брали k = 1, а тут его можно крутить.</p>
+    <p class="support">Порог x₀ = <span class="xbar">x</span> + k·<span class="hat">σ</span>. В отчёте k = 1, здесь k меняется ползунком или перетаскиванием прямо по графику.</p>
   </header>
   <div class="paper reveal">
     <div class="controls">
@@ -208,7 +207,7 @@
   <header class="chapter-head reveal">
     <p class="chapter-num">глава IV</p>
     <h2 class="heading" id="ch4-title">Чем платим за <em class="c-pink">группировку</em></h2>
-    <p class="support">Каждое число заменяем серединой его интервала. Для X1 и X2 почти бесплатно, а вот X3…</p>
+    <p class="support">Каждое наблюдение заменяем серединой его интервала. У X1 и X2 моменты почти не меняются, у X3 при восьми интервалах среднее уезжает на 3,46.</p>
   </header>
   <div class="paper reveal">
     <div class="controls">
@@ -230,7 +229,7 @@
   <header class="chapter-head reveal">
     <p class="chapter-num">глава V</p>
     <h2 class="heading" id="ch5-title">Сто интервалов и <em class="c-blue">одно истинное среднее</em></h2>
-    <p class="support">Генерируем выборки из модели, по каждой строим интервал и считаем, сколько из них накрыли настоящее среднее.</p>
+    <p class="support">Берём выборки из модели с известным средним, по каждой строим интервал и считаем, сколько интервалов его накрыли.</p>
   </header>
   <div class="paper reveal">
     <div class="controls">
@@ -248,11 +247,11 @@
       <button class="paper-action paper-action--small" id="c5-reset" type="button"><span class="face">сбросить</span></button>
     </div>
     <div class="ci-score">
-      <div><p class="ll-label">в этой сотне</p><p class="ll-value" id="c5-batch">·</p></div>
-      <div><p class="ll-label">за всё время</p><p class="ll-value ll-value--muted" id="c5-total">·</p></div>
+      <div><p class="ll-label">в этой сотне</p><p class="ll-value" id="c5-batch">–</p></div>
+      <div><p class="ll-label">за всё время</p><p class="ll-value ll-value--muted" id="c5-total">–</p></div>
     </div>
     <div class="chart chart--tall" id="c5-chart" role="img" aria-label="Сто доверительных интервалов"></div>
-    <p class="fine" id="c5-note">Каждая горизонтальная черта: интервал по одной выборке. Красные промахнулись мимо истинного среднего.</p>
+    <p class="fine" id="c5-note">Одна черта – интервал по одной выборке. Красным отмечены те, что не накрыли истинное среднее.</p>
   </div>
 </section>
 
@@ -260,8 +259,8 @@
 <section class="chapter" id="ch6" aria-labelledby="ch6-title">
   <header class="chapter-head reveal">
     <p class="chapter-num">глава VI</p>
-    <h2 class="heading" id="ch6-title">X4: два горба и <em class="c-pink">пусто посередине</em></h2>
-    <p class="support">Делим выборку методом k-средних шаг за шагом. Жми «шаг» и смотри, как центры разъезжаются по своим горбам.</p>
+    <h2 class="heading" id="ch6-title">X4: две группы и <em class="c-pink">пустой промежуток</em></h2>
+    <p class="support">Метод k-средних по шагам. Каждое нажатие «шаг» делает половину итерации: сначала точки уходят к ближайшему центру, потом центры переезжают в средние своих групп.</p>
   </header>
   <div class="paper reveal">
     <div class="actions-row">
@@ -270,7 +269,7 @@
       <button class="paper-action paper-action--small" id="c6-rand" type="button"><span class="face">случайно</span></button>
       <button class="paper-action paper-action--small" id="c6-paper" type="button"><span class="face">как в отчёте</span></button>
     </div>
-    <p class="phase" id="c6-phase">Старт: центры в крайних точках выборки.</p>
+    <p class="phase" id="c6-phase">Старт: центры стоят в крайних точках выборки.</p>
     <div class="chart chart--strip" id="c6-chart" role="img" aria-label="Точки X4 и центры кластеров"></div>
     <div class="legend-row" id="c6-legend"></div>
     <div class="decomp">
@@ -282,66 +281,11 @@
   </div>
 </section>
 
-<!-- Что проверили -->
-<section class="promise" aria-labelledby="promise-title">
-  <h2 class="heading reveal" id="promise-title">Мы перепроверили всё, что могли</h2>
-  <p class="support reveal">Ни один вывод не держится на одной картинке.</p>
-  <div class="sheet-wrap reveal">
-    <div class="sheet" id="sheet">
-      <ul>
-        <li><svg class="tick" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>правдоподобие: N, U, Exp</li>
-        <li><svg class="tick" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>Q–Q: точки на прямой</li>
-        <li><svg class="tick" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>Dₙ: 0,040 · 0,061 · 0,036</li>
-        <li><svg class="tick" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>P(X &gt; x₀) внутри ДИ доли</li>
-        <li><svg class="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>выбросы X3 оставили</li>
-      </ul>
-    </div>
-    <p class="hand hand--sheet-a">это хвост,<br>а не ошибки</p>
-    <svg class="doodle doodle--sheet" viewBox="0 0 90 70"><path d="M84 8C60 10 38 26 26 56"/><path d="M14 44l11 14 13-10"/></svg>
-  </div>
-</section>
-
-<!-- Вопросы -->
-<section class="faq" aria-labelledby="faq-title">
-  <h2 class="heading reveal" id="faq-title">Вопросы, которые нам точно зададут</h2>
-  <div class="faq-list reveal">
-    <details><summary>Почему ММП для равномерного берёт просто минимум и максимум?</summary>
-      <p>Правдоподобие равно 1/(b − a)<sup>n</sup>, пока все точки внутри [a, b], и нулю, если хоть одна снаружи. Значит, отрезок выгодно сжимать, но не дальше крайних точек. Максимум ровно на x<sub>(1)</sub> = 26,80 и x<sub>(n)</sub> = 72,57. В главе II это видно на профиле: обрыв в −∞.</p></details>
-    <details><summary>А чем плох метод моментов для X2?</summary>
-      <p>Он даёт [26,73; 71,46], а в выборке есть значения до 72,57. Шесть точек оказываются там, где по модели их быть не может, и правдоподобие становится нулевым. Метод моментов не видит границ.</p></details>
-    <details><summary>Зачем три правила для гистограммы?</summary>
-      <p>Стерджес смотрит только на n и при n = 200 всегда даёт 8 интервалов. Скотт и Фридман–Диаконис считают ширину по разбросу. На скошенном X3 у Стерджеса больше половины точек падает в первый столбец, а Фридман–Диаконис с его 20 интервалами показывает спад.</p></details>
-    <details><summary>Почему вы не выкинули 14 выбросов у X3?</summary>
-      <p>Это не ошибки измерения, а обычный правый хвост экспоненциального закона. Правило 1,5·IQR рассчитано на симметричные данные, для экспоненты оно всегда что-то «найдёт».</p></details>
-    <details><summary>Что на самом деле значит «95 %»?</summary>
-      <p>Это не вероятность того, что параметр внутри конкретного интервала. Параметр фиксирован, случайны границы: из ста таких интервалов примерно 95 накроют истинное значение. Ровно это показывает глава V.</p></details>
-    <details><summary>Почему у X3 сгруппированное среднее уехало на 3,5?</summary>
-      <p>В первом интервале Стерджеса 114 точек, и они прижаты к левому краю: их среднее 43,9, а середина интервала 46,5. Ошибка у всех точек в одну сторону и не гасится. При 20 интервалах сдвиг падает до 0,8.</p></details>
-    <details><summary>Почему X4 нельзя описать одним законом?</summary>
-      <p>Между 57,44 и 100,77 нет ни одного наблюдения, а общее среднее 71,3 попадает ровно в эту пустоту. 97,5 % дисперсии приходится на расстояние между группами, коэффициент бимодальности 0,880 при пороге 0,556.</p></details>
-  </div>
-</section>
 
 </main>
 
-<footer class="closing" aria-labelledby="closing-title">
-  <div class="closing-top">
-    <h2 class="closing-heading" id="closing-title">Сначала смотрим на данные,<br class="br-wide"> потом считаем средние.</h2>
-    <div class="closing-links">
-      <ul>
-        <li><a href="RGR1_A-2.csv" download>скачать данные (CSV)</a></li>
-        <li><a href="https://github.com/kirungryaaa/PTandMS" target="_blank" rel="noopener">исходники на GitHub</a></li>
-        <li><a href="#top">наверх</a></li>
-      </ul>
-      <ul>
-        <li><a href="#ch1">законы</a></li>
-        <li><a href="#ch5">интервалы</a></li>
-        <li><a href="#ch6">смесь X4</a></li>
-      </ul>
-    </div>
-  </div>
+<footer class="closing">
   <p class="sculpture" aria-hidden="true" data-lettering>выборка</p>
-  <p class="closing-meta">РГР №1 · ТВиМС · вариант A-2 · Алёна, Амелия, Кирилл</p>
 </footer>
 
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
